@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{app.title}">Learning Center</title>
+</head>
+<body>
+<p>
+    <a th:href="@{/home(lang='uz')}">O'zbekcha</a> |
+    <a th:href="@{/home(lang='en')}">English</a>
+</p>
+
+<h1 th:text="#{app.title}">Learning Center</h1>
+
+<ul>
+    <li><a th:href="@{/students}" th:text="#{app.menu.students}">Students</a></li>
+    <li><a th:href="@{/teachers}" th:text="#{app.menu.teachers}">Teachers</a></li>
+    <li><a th:href="@{/courses}" th:text="#{app.menu.courses}">Courses</a></li>
+    <li><a th:href="@{/groups}" th:text="#{app.menu.groups}">Groups</a></li>
+    <li><a th:href="@{/payments}" th:text="#{app.menu.payments}">Payments</a></li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O'quv markazi — tayyor loyiha maketi</title>
+<meta name="claude:search" content="Interactive mock-up of a Spring MVC learning-center web app for a student team project. A fake browser window shows each page (students, teachers, courses, groups, payments) with working links, forms with image upload, filters, error pages and uz/en language switching. A side panel lists example URLs, and under each page a hint shows which template, controller method and Thymeleaf features it uses.">
+<meta name="color-scheme" content="light">
+<style>
+  :root {
+    --bg: #f4f5f7; --panel: #ffffff; --ink: #1d2330; --quiet: #5f6b7a; --line: #dfe3e8;
+    --accent: #2f6fde; --accent-soft: #e8f0fd; --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  header.top { padding: 14px 24px; background: var(--panel); border-bottom: 1px solid var(--line); display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+  header.top h1 { margin: 0; font-size: 18px; }
+  header.top p { margin: 0; color: var(--quiet); font-size: 13.5px; }
+  .layout { display: grid; grid-template-columns: 290px 1fr; gap: 20px; padding: 20px 24px; align-items: start; }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+
+  nav.side { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; }
+  nav.side h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--quiet); margin: 14px 0 6px; }
+  nav.side h2:first-child { margin-top: 0; }
+  nav.side .owner { font-weight: 400; text-transform: none; letter-spacing: 0; }
+  nav.side button.link { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 5px 8px; border-radius: 6px; font: 12.5px var(--mono); color: var(--ink); cursor: pointer; }
+  nav.side button.link:hover { background: var(--bg); }
+  nav.side button.link.on { background: var(--accent-soft); color: var(--accent); }
+
+  .browser { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .bar { display: flex; gap: 8px; align-items: center; padding: 8px 10px; background: #eceef1; border-bottom: 1px solid var(--line); }
+  .dots { display: flex; gap: 6px; margin-right: 4px; }
+  .dots i { width: 11px; height: 11px; border-radius: 50%; background: #c9cdd3; display: block; }
+  .bar button { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 4px 9px; cursor: pointer; font-size: 13px; }
+  .bar form { flex: 1; display: flex; }
+  .bar input { flex: 1; border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; font: 13px var(--mono); }
+  .status { font: 12px var(--mono); color: var(--quiet); padding: 0 4px; white-space: nowrap; }
+  .status.err { color: #c0392b; }
+
+  /* Sahifa ichi — o'quvchilar yozadigan oddiy HTML ga o'xshash */
+  .page { padding: 18px 22px 26px; min-height: 380px; font-family: "Times New Roman", serif; font-size: 16px; overflow-x: auto; }
+  .page h1 { font-size: 28px; margin: 12px 0; }
+  .page table { border-collapse: collapse; margin: 10px 0; }
+  .page th, .page td { border: 1px solid #888; padding: 4px 10px; text-align: left; vertical-align: middle; }
+  .page td img { display: block; }
+  .page a { color: #0000ee; cursor: pointer; }
+  .page form.box { display: grid; grid-template-columns: 150px 260px; gap: 8px 10px; align-items: center; margin: 10px 0; }
+  .page form.inline { display: inline-flex; gap: 6px; margin: 6px 0; flex-wrap: wrap; }
+  .page input, .page select, .page button { font: inherit; font-size: 15px; }
+  .page .red { color: red; font-weight: bold; }
+  .page .tomcat h1 { font-family: Tahoma, Arial, sans-serif; background: #525D76; color: #fff; font-size: 22px; padding: 4px 8px; }
+  .page .raw { background: #0e0e0e; margin: -18px -22px -26px; min-height: 420px; display: grid; place-items: center; }
+  .page .download { font-family: system-ui, sans-serif; border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; max-width: 460px; background: #fafbfc; }
+
+  .hint { border-top: 1px solid var(--line); padding: 12px 16px; background: #fbfbfc; font-size: 13.5px; display: grid; gap: 6px; }
+  .hint .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline; }
+  .hint .k { color: var(--quiet); min-width: 110px; }
+  .hint code { font: 12.5px var(--mono); background: #eef0f3; padding: 1px 6px; border-radius: 4px; }
+  .hint .tag { font: 12px var(--mono); background: var(--accent-soft); color: var(--accent); padding: 1px 7px; border-radius: 10px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>O'quv markazi — tayyor loyiha maketi</h1>
+  <p>Tayyor loyiha taxminan shunday ishlaydi. Linklarni bosing, URL yozing, formalarni to'ldiring, rasm yuklang. Dizayn (CSS) shart emas — sahifalar oddiy HTML ko'rinishida.</p>
+</header>
+
+<div class="layout">
+  <nav class="side" id="side"></nav>
+
+  <main>
+    <div class="browser">
+      <div class="bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <button id="backBtn" title="Orqaga">←</button>
+        <form id="urlForm"><input id="url" spellcheck="false" aria-label="URL"></form>
+        <span class="status" id="status">200</span>
+      </div>
+      <div class="page" id="page"></div>
+      <div class="hint" id="hint"></div>
+    </div>
+  </main>
+</div>
+
+<script>
+{
+/* ===================== i18n (messages_uz / messages_en) ===================== */
+const I18N = {
+  uz: {
+    "app.title": "O'quv markazi", "app.home": "Bosh sahifa", "app.back": "Orqaga",
+    "app.menu.students": "Talabalar", "app.menu.teachers": "O'qituvchilar", "app.menu.courses": "Kurslar",
+    "app.menu.groups": "Guruhlar", "app.menu.payments": "To'lovlar",
+    add: "Qo'shish", save: "Saqlash", del: "O'chirish", actions: "Amallar", notFound: "Topilmadi",
+
+    "student.title": "Talabalar", "student.fullName": "F.I.Sh", "student.phone": "Telefon", "student.age": "Yoshi",
+    "student.status": "Holati", "student.active": "Faol", "student.inactive": "Faol emas", "student.minor": "(voyaga yetmagan)",
+    "student.all": "Hammasi", "student.onlyActive": "Faollar", "student.onlyInactive": "Faol emaslar", "student.addTitle": "Yangi talaba",
+    "student.photo": "Rasm",
+
+    "teacher.title": "O'qituvchilar", "teacher.fullName": "F.I.Sh", "teacher.subject": "Fan", "teacher.experience": "Tajriba (yil)",
+    "teacher.photo": "Rasm", "teacher.cv": "Rezyume (PDF)", "teacher.cvDownload": "Rezyumeni yuklab olish",
+    "teacher.addTitle": "Yangi o'qituvchi", "teacher.fileError": "Faylda xatolik",
+
+    "course.title": "Kurslar", "course.name": "Nomi", "course.level": "Daraja", "course.price": "Narxi (so'm)", "course.duration": "Davomiyligi (oy)",
+    "course.BEGINNER": "Boshlang'ich", "course.INTERMEDIATE": "O'rta", "course.ADVANCED": "Yuqori",
+    "course.search": "Qidirish", "course.maxPrice": "Maks. narx", "course.empty": "Kurs topilmadi", "course.addTitle": "Yangi kurs",
+    "course.image": "Muqova",
+
+    "group.title": "Guruhlar", "group.name": "Nomi", "group.course": "Kurs", "group.capacity": "O'rinlar", "group.count": "Talabalar",
+    "group.free": "Bo'sh o'rin", "group.full": "To'lgan", "group.join": "Qo'shilish", "group.last": "Oxirgi ko'rilgan guruh",
+    "group.fullTitle": "Guruhda bo'sh o'rin yo'q", "group.addTitle": "Yangi guruh", "group.image": "Rasm",
+
+    "payment.title": "To'lovlar", "payment.student": "Talaba", "payment.amount": "Summa (so'm)", "payment.type": "Turi", "payment.date": "Sana",
+    "payment.CASH": "Naqd", "payment.CARD": "Karta", "payment.total": "Jami", "payment.all": "Hammasi",
+    "payment.invalid": "Noto'g'ri summa", "payment.addTitle": "Yangi to'lov", "payment.receipt": "Chek"
+  },
+  en: {
+    "app.title": "Learning Center", "app.home": "Home", "app.back": "Back",
+    "app.menu.students": "Students", "app.menu.teachers": "Teachers", "app.menu.courses": "Courses",
+    "app.menu.groups": "Groups", "app.menu.payments": "Payments",
+    add: "Add", save: "Save", del: "Delete", actions: "Actions", notFound: "Not found",
+
+    "student.title": "Students", "student.fullName": "Full name", "student.phone": "Phone", "student.age": "Age",
+    "student.status": "Status", "student.active": "Active", "student.inactive": "Inactive", "student.minor": "(minor)",
+    "student.all": "All", "student.onlyActive": "Active", "student.onlyInactive": "Inactive", "student.addTitle": "New student",
+    "student.photo": "Photo",
+
+    "teacher.title": "Teachers", "teacher.fullName": "Full name", "teacher.subject": "Subject", "teacher.experience": "Experience (years)",
+    "teacher.photo": "Photo", "teacher.cv": "CV (PDF)", "teacher.cvDownload": "Download CV",
+    "teacher.addTitle": "New teacher", "teacher.fileError": "File error",
+
+    "course.title": "Courses", "course.name": "Name", "course.level": "Level", "course.price": "Price (UZS)", "course.duration": "Duration (months)",
+    "course.BEGINNER": "Beginner", "course.INTERMEDIATE": "Intermediate", "course.ADVANCED": "Advanced",
+    "course.search": "Search", "course.maxPrice": "Max price", "course.empty": "No courses found", "course.addTitle": "New course",
+    "course.image": "Cover",
+
+    "group.title": "Groups", "group.name": "Name", "group.course": "Course", "group.capacity": "Capacity", "group.count": "Students",
+    "group.free": "Free seats", "group.full": "Full", "group.join": "Join", "group.last": "Last viewed group",
+    "group.fullTitle": "No free seats in this group", "group.addTitle": "New group", "group.image": "Image",
+
+    "payment.title": "Payments", "payment.student": "Student", "payment.amount": "Amount (UZS)", "payment.type": "Type", "payment.date": "Date",
+    "payment.CASH": "Cash", "payment.CARD": "Card", "payment.total": "Total", "payment.all": "All",
+    "payment.invalid": "Invalid amount", "payment.addTitle": "New payment", "payment.receipt": "Receipt"
+  }
+};
+
+/* ===================== Diskdagi fayllar (learning-center-uploads/<modul>) ===================== */
+const svg = s => "data:image/svg+xml;utf8," + encodeURIComponent(s);
+const avatar = (ini, c) => svg(`<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><rect width='300' height='300' fill='${c}'/><circle cx='150' cy='120' r='58' fill='white' fill-opacity='.25'/><text x='150' y='140' font-size='64' font-family='Arial' text-anchor='middle' fill='white'>${ini}</text><rect y='210' width='300' height='90' fill='white' fill-opacity='.18'/></svg>`);
+const cover = (title, c) => svg(`<svg xmlns='http://www.w3.org/2000/svg' width='400' height='240'><rect width='400' height='240' fill='${c}'/><path d='M0 190 L120 120 L210 170 L300 100 L400 160 L400 240 L0 240Z' fill='white' fill-opacity='.18'/><text x='24' y='60' font-size='34' font-family='Arial' font-weight='bold' fill='white'>${title}</text></svg>`);
+const receipt = (sum, d) => svg(`<svg xmlns='http://www.w3.org/2000/svg' width='240' height='320'><rect width='240' height='320' fill='#fffdf6' stroke='#bbb'/><text x='120' y='44' font-size='22' font-family='Courier New' text-anchor='middle' font-weight='bold'>CHEK</text><line x1='20' y1='64' x2='220' y2='64' stroke='#999' stroke-dasharray='4 4'/><text x='20' y='104' font-size='15' font-family='Courier New'>O'quv markazi</text><text x='20' y='134' font-size='15' font-family='Courier New'>Sana: ${d}</text><line x1='20' y1='160' x2='220' y2='160' stroke='#999' stroke-dasharray='4 4'/><text x='20' y='196' font-size='16' font-family='Courier New'>Jami:</text><text x='220' y='196' font-size='16' font-family='Courier New' text-anchor='end' font-weight='bold'>${sum}</text><text x='120' y='280' font-size='13' font-family='Courier New' text-anchor='middle'>Rahmat!</text></svg>`);
+
+// fayl nomi -> { mod, url, type }
+const files = {
+  "5b1e2c3d-0a11-4f2a-9b3c-111111111111.jpg": { mod: "student", url: avatar("AV", "#3b6ea5") },
+  "5b1e2c3d-0a11-4f2a-9b3c-222222222222.jpg": { mod: "student", url: avatar("MK", "#a5523b") },
+  "5b1e2c3d-0a11-4f2a-9b3c-444444444444.jpg": { mod: "student", url: avatar("DR", "#6b4fa0") },
+  "3f1c9a2e-7b41-4d8e-9a0f-1c2b3d4e5f60.jpg": { mod: "teacher", url: avatar("SE", "#2f7d6d") },
+  "8d2e4f6a-1b3c-4d5e-8f9a-0b1c2d3e4f5a.jpg": { mod: "teacher", url: avatar("BA", "#5a8f5a") },
+  "c7a1d2e3-cv00-4b5c-8d9e-aaaaaaaaaaaa.pdf": { mod: "teacher", url: null, type: "application/pdf" },
+  "e0c0c0c0-1111-4c1c-9c1c-000000000001.jpg": { mod: "course", url: cover("Java Backend", "#c0392b") },
+  "e0c0c0c0-1111-4c1c-9c1c-000000000002.jpg": { mod: "course", url: cover("Python", "#2e6da4") },
+  "e0c0c0c0-1111-4c1c-9c1c-000000000003.jpg": { mod: "course", url: cover("React", "#1f8a9a") },
+  "e0c0c0c0-1111-4c1c-9c1c-000000000004.jpg": { mod: "course", url: cover("Spring Boot", "#4f8a2e") },
+  "a9a9a9a9-2222-4a2a-8a2a-000000000064.jpg": { mod: "group", url: cover("G64", "#7a5c3e") },
+  "a9a9a9a9-2222-4a2a-8a2a-000000000066.jpg": { mod: "group", url: cover("G66", "#3e5c7a") },
+  "f1f1f1f1-3333-4f3f-8f3f-000000000001.jpg": { mod: "payment", url: receipt("1 200 000", "01.12.2026") },
+  "f1f1f1f1-3333-4f3f-8f3f-000000000003.jpg": { mod: "payment", url: receipt("1 100 000", "05.12.2026") }
+};
+
+/* ===================== "Service" — xotiradagi ma'lumotlar ===================== */
+const db = {
+  students: [
+    { id: 1, fullName: "Ali Valiyev", phone: "+998901234567", age: 19, active: true, photo: "5b1e2c3d-0a11-4f2a-9b3c-111111111111.jpg" },
+    { id: 2, fullName: "Madina Karimova", phone: "+998911112233", age: 17, active: true, photo: "5b1e2c3d-0a11-4f2a-9b3c-222222222222.jpg" },
+    { id: 3, fullName: "Jasur Toshmatov", phone: "+998935556677", age: 22, active: false, photo: null },
+    { id: 4, fullName: "Dilnoza Rahimova", phone: "+998977778899", age: 20, active: true, photo: "5b1e2c3d-0a11-4f2a-9b3c-444444444444.jpg" }
+  ],
+  teachers: [
+    { id: 1, fullName: "Shoxrux Ergashev", subject: "Java", experience: 5, photo: "3f1c9a2e-7b41-4d8e-9a0f-1c2b3d4e5f60.jpg", cv: "c7a1d2e3-cv00-4b5c-8d9e-aaaaaaaaaaaa.pdf" },
+    { id: 2, fullName: "Nilufar Saidova", subject: "English", experience: 3, photo: null, cv: null },
+    { id: 3, fullName: "Bekzod Aliyev", subject: "Python", experience: 7, photo: "8d2e4f6a-1b3c-4d5e-8f9a-0b1c2d3e4f5a.jpg", cv: null }
+  ],
+  courses: [
+    { id: 1, name: "Java Backend", level: "INTERMEDIATE", price: 1200000, durationMonths: 8, image: "e0c0c0c0-1111-4c1c-9c1c-000000000001.jpg" },
+    { id: 2, name: "Python Foundation", level: "BEGINNER", price: 900000, durationMonths: 4, image: "e0c0c0c0-1111-4c1c-9c1c-000000000002.jpg" },
+    { id: 3, name: "Frontend React", level: "INTERMEDIATE", price: 1100000, durationMonths: 6, image: "e0c0c0c0-1111-4c1c-9c1c-000000000003.jpg" },
+    { id: 4, name: "Spring Boot Advanced", level: "ADVANCED", price: 1500000, durationMonths: 3, image: "e0c0c0c0-1111-4c1c-9c1c-000000000004.jpg" }
+  ],
+  groups: [
+    { id: 1, name: "G64", courseName: "Java Backend", capacity: 20, studentCount: 18, image: "a9a9a9a9-2222-4a2a-8a2a-000000000064.jpg" },
+    { id: 2, name: "G65", courseName: "Python Foundation", capacity: 15, studentCount: 15, image: null },
+    { id: 3, name: "G66", courseName: "Frontend React", capacity: 20, studentCount: 12, image: "a9a9a9a9-2222-4a2a-8a2a-000000000066.jpg" }
+  ],
+  payments: [
+    { id: 1, studentName: "Ali Valiyev", amount: 1200000, type: "CARD", date: "2026-12-01", receipt: "f1f1f1f1-3333-4f3f-8f3f-000000000001.jpg" },
+    { id: 2, studentName: "Madina Karimova", amount: 900000, type: "CASH", date: "2026-12-03", receipt: null },
+    { id: 3, studentName: "Jasur Toshmatov", amount: 1100000, type: "CARD", date: "2026-12-05", receipt: "f1f1f1f1-3333-4f3f-8f3f-000000000003.jpg" },
+    { id: 4, studentName: "Dilnoza Rahimova", amount: 1500000, type: "CASH", date: "2026-12-10", receipt: null }
+  ]
+};
+const nextId = t => Math.max(0, ...db[t].map(x => x.id)) + 1;
+
+/* ===================== Yordamchilar ===================== */
+let lang = "uz";
+const cookies = {};
+const t = k => I18N[lang][k] ?? `??${k}_${lang}??`;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const money = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+const ddmmyyyy = d => d.split("-").reverse().join(".");
+const a = (href, text) => `<a data-go="${esc(href)}">${esc(text)}</a>`;
+const homeLink = () => `<p>${a("/home", t("app.home"))}</p>`;
+const OWNERS = { student: "1-o'quvchi", teacher: "2-o'quvchi", course: "3-o'quvchi", group: "4-o'quvchi", payment: "5-o'quvchi" };
+const LIST_URL = { student: "/students", teacher: "/teachers", course: "/courses", group: "/groups", payment: "/payments" };
+const Cap = s => s[0].toUpperCase() + s.slice(1);
+
+// th:if="*{image}" th:src="@{/<url>/image/{n}(n=*{image})}"
+const pic = (mod, name, w) => name && files[name]?.url ? `<img src="${files[name].url}" width="${w}" alt="">` : "";
+const bigPic = (mod, name) => name && files[name]?.url ? `<p><a data-go="${LIST_URL[mod]}/image/${esc(name)}">${pic(mod, name, 200)}</a></p>` : "";
+const fileInput = key => `<label>${t(key)}</label><input type="file" name="file" accept="image/*">`;
+
+// Service.saveImage(file): UUID + kengaytma, learning-center-uploads/<modul> ga saqlanadi
+function saveFile(mod, file, url) {
+  if (!file || !file.size) return null;
+  const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
+  const name = `${crypto.randomUUID()}.${ext}`;
+  files[name] = { mod, url, type: file.type };
+  return name;
+}
+
+class NotFound extends Error { constructor(mod, entity, id) { super(`${entity} not found by id '${id}'`); this.mod = mod; } }
+class HttpError extends Error { constructor(status, mod, kind, msg, exName) { super(msg); this.status = status; this.mod = mod; this.kind = kind; this.exName = exName; } }
+
+function find(table, mod, entity, id) {
+  const x = db[table].find(r => r.id === Number(id));
+  if (!x) throw new NotFound(mod, entity, id);
+  return x;
+}
+
+/* ===================== Controllerlar ===================== */
+const routes = [];
+const route = (method, pattern, fn) => routes.push({ method, re: new RegExp("^" + pattern.replace(/\{(\w+)\}/g, "(?<$1>[^/]+)") + "$"), fn });
+
+// Har bir modulda bir xil: GET /<url>/image/{name:.+}
+const imageRoute = mod => route("GET", `${LIST_URL[mod]}/image/{name}`, p => {
+  const f = files[p.name];
+  if (!f || f.mod !== mod || !f.url) throw new HttpError(404, null, "tomcat", "");
+  return {
+    file: `ResponseEntity<Resource> — learning-center-uploads/${mod}/${p.name}`, ctrl: `${Cap(mod)}Controller#image`, owner: OWNERS[mod],
+    tags: ["@GetMapping(\"/image/{name:.+}\")", "ResponseEntity<Resource>", "FileSystemResource", "MediaType.IMAGE_JPEG"],
+    html: `<div class="raw"><img src="${f.url}" alt=""></div>`
+  };
+});
+const uploadTags = ["enctype=\"multipart/form-data\"", "<input type=\"file\" name=\"file\">"];
+const postTags = ["@RequestParam(\"file\") MultipartFile", "UUID + kengaytma", "Files.copy"];
+
+// ---- Umumiy (ustoz) ----
+route("GET", "/(home)?", () => ({
+  file: "templates/home.html", ctrl: "HomeController#home", owner: "Ustoz", tags: ["#{...}", "@{...}", "?lang="],
+  html: `<p>${a("/home?lang=uz", "O'zbekcha")} | ${a("/home?lang=en", "English")}</p>
+    <h1>${t("app.title")}</h1>
+    <ul>
+      <li>${a("/students", t("app.menu.students"))}</li>
+      <li>${a("/teachers", t("app.menu.teachers"))}</li>
+      <li>${a("/courses", t("app.menu.courses"))}</li>
+      <li>${a("/groups", t("app.menu.groups"))}</li>
+      <li>${a("/payments", t("app.menu.payments"))}</li>
+    </ul>`
+}));
+
+// ---- 1. Talabalar ----
+route("GET", "/students", (p, q) => {
+  const f = q.get("active");
+  const list = db.students.filter(s => f === null || String(s.active) === f);
+  return {
+    file: "templates/student/list.html", ctrl: "StudentController#list", owner: "1-o'quvchi",
+    tags: ["Model", "@RequestParam(value = \"active\", required = false)", "th:each", "th:object", "th:if", "th:unless", "th:src"],
+    html: `${homeLink()}<h1>${t("student.title")}</h1>
+      <p>${a("/students", t("student.all"))} | ${a("/students?active=true", t("student.onlyActive"))} | ${a("/students?active=false", t("student.onlyInactive"))}</p>
+      <p>${a("/students/add", t("add"))}</p>
+      <table><tr><th>ID</th><th>${t("student.photo")}</th><th>${t("student.fullName")}</th><th>${t("student.phone")}</th><th>${t("student.age")}</th><th>${t("student.status")}</th><th>${t("actions")}</th></tr>
+      ${list.map(s => `<tr><td>${s.id}</td><td>${pic("student", s.photo, 50)}</td><td>${a("/students/" + s.id, s.fullName)} ${s.age < 18 ? esc(t("student.minor")) : ""}</td>
+        <td>${esc(s.phone)}</td><td>${s.age}</td><td>${s.active ? t("student.active") : t("student.inactive")}</td>
+        <td>${a("/students/delete/" + s.id, t("del"))}</td></tr>`).join("")}
+      </table>`
+  };
+});
+route("GET", "/students/add", () => ({
+  file: "templates/student/add.html", ctrl: "StudentController#addPage", owner: "1-o'quvchi", tags: [...uploadTags, "name = model maydoni"],
+  html: `${homeLink()}<h1>${t("student.addTitle")}</h1>
+    <form class="box" data-post="/students/add">
+      <label>${t("student.fullName")}</label><input name="fullName" required>
+      <label>${t("student.phone")}</label><input name="phone" value="+998">
+      <label>${t("student.age")}</label><input name="age" type="number" required>
+      <label>${t("student.active")}</label><select name="active"><option value="true">true</option><option value="false">false</option></select>
+      ${fileInput("student.photo")}
+      <span></span><button>${t("save")}</button>
+    </form>${a("/students", t("app.back"))}`
+}));
+route("POST", "/students/add", (p, q, b) => {
+  db.students.push({ id: nextId("students"), fullName: b.fullName, phone: b.phone, age: Number(b.age), active: b.active === "true", photo: saveFile("student", b.file, b.fileUrl) });
+  return { redirect: "/students" };
+});
+route("GET", "/students/delete/{id}", p => { const s = find("students", "student", "Student", p.id); db.students.splice(db.students.indexOf(s), 1); return { redirect: "/students" }; });
+imageRoute("student");
+route("GET", "/students/{id}", p => {
+  const s = find("students", "student", "Student", p.id);
+  return {
+    file: "templates/student/view.html", ctrl: "StudentController#view", owner: "1-o'quvchi", tags: ["@PathVariable(\"id\")", "ModelAndView", "th:object", "th:if=\"*{photo}\"", "th:src"],
+    html: `${homeLink()}<h1>${esc(s.fullName)}</h1>${bigPic("student", s.photo)}
+      <ul><li>ID: ${s.id}</li><li>${t("student.phone")}: ${esc(s.phone)}</li><li>${t("student.age")}: ${s.age}</li>
+      <li>${t("student.status")}: ${s.active ? t("student.active") : t("student.inactive")}</li></ul>${a("/students", t("app.back"))}`
+  };
+});
+
+// ---- 2. O'qituvchilar ----
+route("GET", "/teachers", () => ({
+  file: "templates/teacher/list.html", ctrl: "TeacherController#list", owner: "2-o'quvchi", tags: ["Model", "th:each", "th:object", "th:src", "@{/teachers/{id}(id=*{id})}"],
+  html: `${homeLink()}<h1>${t("teacher.title")}</h1><p>${a("/teachers/add", t("add"))}</p>
+    <table><tr><th>ID</th><th>${t("teacher.photo")}</th><th>${t("teacher.fullName")}</th><th>${t("teacher.subject")}</th><th>${t("teacher.experience")}</th><th>${t("actions")}</th></tr>
+    ${db.teachers.map(x => `<tr><td>${x.id}</td><td>${pic("teacher", x.photo, 50)}</td><td>${a("/teachers/" + x.id, x.fullName)}</td><td>${esc(x.subject)}</td><td>${x.experience}</td>
+      <td>${a("/teachers/delete/" + x.id, t("del"))}</td></tr>`).join("")}</table>`
+}));
+route("GET", "/teachers/add", () => ({
+  file: "templates/teacher/add.html", ctrl: "TeacherController#addPage", owner: "2-o'quvchi", tags: [...uploadTags, "<input type=\"file\" name=\"cvFile\" accept=\".pdf\">"],
+  html: `${homeLink()}<h1>${t("teacher.addTitle")}</h1>
+    <form class="box" data-post="/teachers/add">
+      <label>${t("teacher.fullName")}</label><input name="fullName" required>
+      <label>${t("teacher.subject")}</label><input name="subject" required>
+      <label>${t("teacher.experience")}</label><input name="experience" type="number" required>
+      ${fileInput("teacher.photo")}
+      <label>${t("teacher.cv")}</label><input type="file" name="cvFile" accept=".pdf">
+      <span></span><button>${t("save")}</button>
+    </form>${a("/teachers", t("app.back"))}`
+}));
+route("POST", "/teachers/add", (p, q, b) => {
+  const cv = b.cvFile;
+  if (cv && cv.size > 0) {
+    if (cv.type !== "application/pdf") throw new HttpError(400, "teacher", "file", `Only PDF allowed, but was '${cv.type || "unknown"}'`, "InvalidFileTypeException");
+    if (cv.size > 2 * 1024 * 1024) throw new HttpError(400, "teacher", "file", `File size ${(cv.size / 1048576).toFixed(1)} MB is more than 2 MB`, "FileTooLargeException");
+  }
+  db.teachers.push({ id: nextId("teachers"), fullName: b.fullName, subject: b.subject, experience: Number(b.experience),
+    photo: saveFile("teacher", b.file, b.fileUrl), cv: saveFile("teacher", cv, null) });
+  return { redirect: "/teachers" };
+});
+route("GET", "/teachers/delete/{id}", p => { const x = find("teachers", "teacher", "Teacher", p.id); db.teachers.splice(db.teachers.indexOf(x), 1); return { redirect: "/teachers" }; });
+imageRoute("teacher");
+route("GET", "/teachers/cv/{name}", p => {
+  const f = files[p.name];
+  if (!f || f.mod !== "teacher" || f.type !== "application/pdf") throw new HttpError(404, null, "tomcat", "");
+  return {
+    file: `ResponseEntity<Resource> — learning-center-uploads/teacher/${p.name}`, ctrl: "TeacherController#downloadCv", owner: "2-o'quvchi",
+    tags: ["MediaType.APPLICATION_PDF", "Content-Disposition: attachment", "FileSystemResource"],
+    note: "Brauzer faylni ochmaydi — yuklab oladi (maketda faqat ko'rsatiladi).",
+    html: `<div class="download"><b>⬇ ${esc(p.name)}</b><br><br>
+      Content-Type: application/pdf<br>Content-Disposition: attachment; filename="${esc(p.name)}"<br><br>
+      <i>Brauzer bu faylni "Yuklanmalar" papkasiga saqladi.</i></div>`
+  };
+});
+route("GET", "/teachers/{id}", p => {
+  const x = find("teachers", "teacher", "Teacher", p.id);
+  return {
+    file: "templates/teacher/view.html", ctrl: "TeacherController#view", owner: "2-o'quvchi", tags: ["@PathVariable(\"id\")", "th:if=\"*{photo}\"", "th:src", "th:if=\"*{cv}\""],
+    html: `${homeLink()}<h1>${esc(x.fullName)}</h1>${bigPic("teacher", x.photo)}
+      <ul><li>ID: ${x.id}</li><li>${t("teacher.subject")}: ${esc(x.subject)}</li><li>${t("teacher.experience")}: ${x.experience}</li></ul>
+      ${x.cv ? `<p>${a("/teachers/cv/" + x.cv, t("teacher.cvDownload"))}</p>` : ""}${a("/teachers", t("app.back"))}`
+  };
+});
+
+// ---- 3. Kurslar ----
+route("GET", "/courses", (p, q) => {
+  const search = q.get("search") || "", maxPrice = q.get("maxPrice") || "";
+  const list = db.courses.filter(c => c.name.toLowerCase().includes(search.toLowerCase()) && (!maxPrice || c.price <= Number(maxPrice)));
+  return {
+    file: "templates/course/list.html", ctrl: "CourseController#list", owner: "3-o'quvchi",
+    tags: ["@RequestParam(\"search\")", "@RequestParam(\"maxPrice\")", "th:switch / th:case", "#numbers.formatDecimal", "#lists.isEmpty", "th:src"],
+    html: `${homeLink()}<h1>${t("course.title")}</h1>
+      <form class="inline" data-get="/courses">
+        <input name="search" placeholder="${t("course.search")}" value="${esc(search)}">
+        <input name="maxPrice" type="number" placeholder="${t("course.maxPrice")}" value="${esc(maxPrice)}">
+        <button>${t("course.search")}</button>
+      </form>
+      <p>${a("/courses/add", t("add"))}</p>
+      ${list.length === 0 ? `<p><b>${t("course.empty")}</b></p>` :
+      `<table><tr><th>ID</th><th>${t("course.image")}</th><th>${t("course.name")}</th><th>${t("course.level")}</th><th>${t("course.price")}</th><th>${t("course.duration")}</th><th>${t("actions")}</th></tr>
+      ${list.map(c => `<tr><td>${c.id}</td><td>${pic("course", c.image, 70)}</td><td>${a("/courses/" + c.id, c.name)}</td><td>${t("course." + c.level)}</td>
+        <td>${money(c.price)}</td><td>${c.durationMonths}</td><td>${a("/courses/delete/" + c.id, t("del"))}</td></tr>`).join("")}</table>`}`
+  };
+});
+route("GET", "/courses/add", () => ({
+  file: "templates/course/add.html", ctrl: "CourseController#addPage", owner: "3-o'quvchi", tags: [...uploadTags, "<select name=\"level\">"],
+  html: `${homeLink()}<h1>${t("course.addTitle")}</h1>
+    <form class="box" data-post="/courses/add">
+      <label>${t("course.name")}</label><input name="name" required>
+      <label>${t("course.level")}</label><select name="level">${["BEGINNER", "INTERMEDIATE", "ADVANCED"].map(l => `<option value="${l}">${t("course." + l)}</option>`).join("")}</select>
+      <label>${t("course.price")}</label><input name="price" type="number" required>
+      <label>${t("course.duration")}</label><input name="durationMonths" type="number" required>
+      ${fileInput("course.image")}
+      <span></span><button>${t("save")}</button>
+    </form>${a("/courses", t("app.back"))}`
+}));
+route("POST", "/courses/add", (p, q, b) => {
+  db.courses.push({ id: nextId("courses"), name: b.name, level: b.level, price: Number(b.price), durationMonths: Number(b.durationMonths), image: saveFile("course", b.file, b.fileUrl) });
+  return { redirect: "/courses" };
+});
+route("GET", "/courses/delete/{id}", p => { const c = find("courses", "course", "Course", p.id); db.courses.splice(db.courses.indexOf(c), 1); return { redirect: "/courses" }; });
+imageRoute("course");
+route("GET", "/courses/{id}", p => {
+  const c = find("courses", "course", "Course", p.id);
+  return {
+    file: "templates/course/view.html", ctrl: "CourseController#view", owner: "3-o'quvchi", tags: ["@PathVariable(\"id\")", "th:switch", "#numbers.formatDecimal", "th:src"],
+    html: `${homeLink()}<h1>${esc(c.name)}</h1>${bigPic("course", c.image)}
+      <ul><li>ID: ${c.id}</li><li>${t("course.level")}: ${t("course." + c.level)}</li><li>${t("course.price")}: ${money(c.price)}</li>
+      <li>${t("course.duration")}: ${c.durationMonths}</li></ul>${a("/courses", t("app.back"))}`
+  };
+});
+
+// ---- 4. Guruhlar ----
+route("GET", "/groups", () => ({
+  file: "templates/group/list.html", ctrl: "GroupController#list", owner: "4-o'quvchi",
+  tags: ["@CookieValue(value = \"lastGroup\", required = false)", "*{capacity - studentCount}", "th:if", "style=\"color:red\"", "th:src"],
+  html: `${homeLink()}<h1>${t("group.title")}</h1>
+    ${cookies.lastGroup ? `<p><i>${t("group.last")}: <b>${esc(cookies.lastGroup)}</b></i></p>` : ""}
+    <p>${a("/groups/add", t("add"))}</p>
+    <table><tr><th>ID</th><th>${t("group.image")}</th><th>${t("group.name")}</th><th>${t("group.course")}</th><th>${t("group.count")}</th><th>${t("group.free")}</th><th>${t("actions")}</th></tr>
+    ${db.groups.map(g => `<tr><td>${g.id}</td><td>${pic("group", g.image, 70)}</td><td>${a("/groups/" + g.id, g.name)}</td><td>${esc(g.courseName)}</td>
+      <td>${g.studentCount} / ${g.capacity}</td>
+      <td>${g.studentCount >= g.capacity ? `<span class="red">${t("group.full")}</span>` : g.capacity - g.studentCount}</td>
+      <td>${a(`/groups/${g.id}/join`, t("group.join"))} | ${a("/groups/delete/" + g.id, t("del"))}</td></tr>`).join("")}</table>`
+}));
+route("GET", "/groups/add", () => ({
+  file: "templates/group/add.html", ctrl: "GroupController#addPage", owner: "4-o'quvchi", tags: uploadTags,
+  html: `${homeLink()}<h1>${t("group.addTitle")}</h1>
+    <form class="box" data-post="/groups/add">
+      <label>${t("group.name")}</label><input name="name" required>
+      <label>${t("group.course")}</label><input name="courseName" required>
+      <label>${t("group.capacity")}</label><input name="capacity" type="number" required>
+      <label>${t("group.count")}</label><input name="studentCount" type="number" value="0" required>
+      ${fileInput("group.image")}
+      <span></span><button>${t("save")}</button>
+    </form>${a("/groups", t("app.back"))}`
+}));
+route("POST", "/groups/add", (p, q, b) => {
+  db.groups.push({ id: nextId("groups"), name: b.name, courseName: b.courseName, capacity: Number(b.capacity), studentCount: Number(b.studentCount), image: saveFile("group", b.file, b.fileUrl) });
+  return { redirect: "/groups" };
+});
+route("GET", "/groups/delete/{id}", p => { const g = find("groups", "group", "Group", p.id); db.groups.splice(db.groups.indexOf(g), 1); return { redirect: "/groups" }; });
+imageRoute("group");
+route("GET", "/groups/{id}/join", p => {
+  const g = find("groups", "group", "Group", p.id);
+  if (g.studentCount >= g.capacity) throw new HttpError(200, "group", "full", `Group '${g.name}' is full (${g.studentCount}/${g.capacity})`);
+  g.studentCount++;
+  return { redirect: `/groups/${g.id}` };
+});
+route("GET", "/groups/{id}", p => {
+  const g = find("groups", "group", "Group", p.id);
+  cookies.lastGroup = g.name;
+  return {
+    file: "templates/group/view.html", ctrl: "GroupController#view", owner: "4-o'quvchi", tags: ["@PathVariable(\"id\")", "HttpServletResponse", "new Cookie(\"lastGroup\", ...)", "th:src"],
+    note: `Javobga cookie yozildi: lastGroup=${g.name}`,
+    html: `${homeLink()}<h1>${esc(g.name)}</h1>${bigPic("group", g.image)}
+      <ul><li>ID: ${g.id}</li><li>${t("group.course")}: ${esc(g.courseName)}</li><li>${t("group.count")}: ${g.studentCount} / ${g.capacity}</li></ul>
+      <p>${a(`/groups/${g.id}/join`, t("group.join"))}</p>${a("/groups", t("app.back"))}`
+  };
+});
+
+// ---- 5. To'lovlar ----
+route("GET", "/payments", (p, q) => {
+  const type = q.get("type");
+  const list = db.payments.filter(x => !type || x.type === type);
+  const total = list.reduce((s, x) => s + x.amount, 0);
+  return {
+    file: "templates/payment/list.html", ctrl: "PaymentController#list", owner: "5-o'quvchi",
+    tags: ["@RequestParam(\"type\")", "model.addAttribute(\"total\", ...)", "#temporals.format", "#numbers.formatDecimal", "th:src"],
+    html: `${homeLink()}<h1>${t("payment.title")}</h1>
+      <p>${a("/payments", t("payment.all"))} | ${a("/payments?type=CASH", t("payment.CASH"))} | ${a("/payments?type=CARD", t("payment.CARD"))}</p>
+      <p>${a("/payments/add", t("add"))}</p>
+      <table><tr><th>ID</th><th>${t("payment.receipt")}</th><th>${t("payment.student")}</th><th>${t("payment.amount")}</th><th>${t("payment.type")}</th><th>${t("payment.date")}</th><th>${t("actions")}</th></tr>
+      ${list.map(x => `<tr><td>${x.id}</td><td>${pic("payment", x.receipt, 40)}</td><td>${a("/payments/" + x.id, x.studentName)}</td><td>${money(x.amount)}</td>
+        <td>${t("payment." + x.type)}</td><td>${ddmmyyyy(x.date)}</td><td>${a("/payments/delete/" + x.id, t("del"))}</td></tr>`).join("")}</table>
+      <p><b>${t("payment.total")}: ${money(total)}</b></p>`
+  };
+});
+route("GET", "/payments/add", () => ({
+  file: "templates/payment/add.html", ctrl: "PaymentController#addPage", owner: "5-o'quvchi", tags: [...uploadTags, "<input type=\"date\">", "@DateTimeFormat(pattern = \"yyyy-MM-dd\")"],
+  html: `${homeLink()}<h1>${t("payment.addTitle")}</h1>
+    <form class="box" data-post="/payments/add">
+      <label>${t("payment.student")}</label><input name="studentName" required>
+      <label>${t("payment.amount")}</label><input name="amount" type="number" required>
+      <label>${t("payment.type")}</label><select name="type"><option value="CASH">${t("payment.CASH")}</option><option value="CARD">${t("payment.CARD")}</option></select>
+      <label>${t("payment.date")}</label><input name="date" type="date" value="2026-12-16" required>
+      ${fileInput("payment.receipt")}
+      <span></span><button>${t("save")}</button>
+    </form>${a("/payments", t("app.back"))}`
+}));
+route("POST", "/payments/add", (p, q, b) => {
+  const amount = Number(b.amount);
+  if (!(amount > 0)) throw new HttpError(400, "payment", "invalid", `Payment amount must be positive, but was '${b.amount}'`);
+  db.payments.push({ id: nextId("payments"), studentName: b.studentName, amount, type: b.type, date: b.date, receipt: saveFile("payment", b.file, b.fileUrl) });
+  return { redirect: "/payments" };
+});
+route("GET", "/payments/delete/{id}", p => { const x = find("payments", "payment", "Payment", p.id); db.payments.splice(db.payments.indexOf(x), 1); return { redirect: "/payments" }; });
+imageRoute("payment");
+route("GET", "/payments/{id}", p => {
+  const x = find("payments", "payment", "Payment", p.id);
+  return {
+    file: "templates/payment/view.html", ctrl: "PaymentController#view", owner: "5-o'quvchi", tags: ["@PathVariable(\"id\")", "#temporals.format", "th:src"],
+    html: `${homeLink()}<h1>${t("payment.title")} #${x.id}</h1>${bigPic("payment", x.receipt)}
+      <ul><li>${t("payment.student")}: ${esc(x.studentName)}</li><li>${t("payment.amount")}: ${money(x.amount)}</li>
+      <li>${t("payment.type")}: ${t("payment." + x.type)}</li><li>${t("payment.date")}: ${ddmmyyyy(x.date)}</li></ul>${a("/payments", t("app.back"))}`
+  };
+});
+
+/* ===================== Exception handlerlar (@ControllerAdvice) ===================== */
+function errorPage(e, fullUrl) {
+  if (e instanceof NotFound) {
+    return {
+      status: 200, file: `templates/${e.mod}/not-found.html`, ctrl: `${Cap(e.mod)}ExceptionHandler#notFound`, owner: OWNERS[e.mod],
+      tags: [`${Cap(e.mod)}NotFoundException`, `@ControllerAdvice(basePackages = "uz.pdp.${e.mod}")`, "@ExceptionHandler", "${message}", "${path}"],
+      html: `<h1>${t("notFound")}</h1><p>${esc(e.message)}</p><p>${esc(fullUrl)}</p>${a(LIST_URL[e.mod], t("app.back"))}`
+    };
+  }
+  if (e instanceof HttpError && e.kind === "file") {
+    return {
+      status: 400, file: "templates/teacher/file-error.html", ctrl: "TeacherExceptionHandler#fileError", owner: "2-o'quvchi", tags: [e.exName, "@ExceptionHandler"],
+      html: `<h1>${t("teacher.fileError")}</h1><p>${esc(e.message)}</p>${a("/teachers/add", t("app.back"))}`
+    };
+  }
+  if (e instanceof HttpError && e.kind === "full") {
+    return {
+      status: 200, file: "templates/group/full.html", ctrl: "GroupExceptionHandler#full", owner: "4-o'quvchi", tags: ["GroupIsFullException", "@ExceptionHandler"],
+      html: `<h1>${t("group.fullTitle")}</h1><p>${esc(e.message)}</p>${a("/groups", t("app.back"))}`
+    };
+  }
+  if (e instanceof HttpError && e.kind === "invalid") {
+    return {
+      status: 400, file: "templates/payment/invalid.html", ctrl: "PaymentExceptionHandler#invalid", owner: "5-o'quvchi",
+      tags: ["InvalidPaymentAmountException", "@ResponseStatus(HttpStatus.BAD_REQUEST)", "@ExceptionHandler"],
+      html: `<h1>${t("payment.invalid")}</h1><p>${esc(e.message)}</p>${a("/payments/add", t("app.back"))}`
+    };
+  }
+  return tomcat404();
+}
+const tomcat404 = () => ({
+  status: 404, file: "—", ctrl: "Bunday URL uchun controller yo'q", owner: "—", tags: [],
+  html: `<div class="tomcat"><h1>HTTP Status 404 – Not Found</h1><p>The origin server did not find a current representation for the target resource.</p><hr><h3>Apache Tomcat/11.0</h3></div>`
+});
+
+/* ===================== DispatcherServlet ===================== */
+const BASE = "http://localhost:8080";
+const history = [];
+
+function dispatch(method, url, body) {
+  const u = new URL(url, BASE);
+  if (u.searchParams.has("lang")) lang = u.searchParams.get("lang") === "en" ? "en" : "uz"; // LocaleChangeInterceptor
+  const r = routes.find(r => r.method === method && r.re.test(u.pathname));
+  if (!r) return { url: u, res: tomcat404() };
+  try {
+    const res = r.fn(u.pathname.match(r.re).groups || {}, u.searchParams, body);
+    if (res.redirect) return dispatch("GET", res.redirect);
+    return { url: u, res: { status: 200, ...res } };
+  } catch (e) {
+    if (e instanceof HttpError && e.kind === "tomcat") return { url: u, res: tomcat404() };
+    return { url: u, res: errorPage(e, u.href) };
+  }
+}
+
+function show({ url, res }, push = true) {
+  const href = url.pathname + url.search;
+  if (push && history.at(-1) !== href) history.push(href);
+  document.getElementById("url").value = BASE + href;
+  const st = document.getElementById("status");
+  st.textContent = res.status; st.className = "status" + (res.status >= 400 ? " err" : "");
+  document.getElementById("page").innerHTML = res.html;
+  document.getElementById("hint").innerHTML = `
+    <div class="row"><span class="k">Kim yozadi</span><b>${esc(res.owner)}</b></div>
+    <div class="row"><span class="k">Fayl</span><code>${esc(res.file)}</code></div>
+    <div class="row"><span class="k">Metod</span><code>${esc(res.ctrl)}</code></div>
+    ${res.tags?.length ? `<div class="row"><span class="k">Ishlatiladi</span>${res.tags.map(x => `<span class="tag">${esc(x)}</span>`).join(" ")}</div>` : ""}
+    ${res.note ? `<div class="row"><span class="k">Izoh</span>${esc(res.note)}</div>` : ""}
+    <div class="row"><span class="k">Til</span>${lang} (cookie: language=${lang})</div>`;
+  document.querySelectorAll("nav.side button.link").forEach(b => b.classList.toggle("on", b.dataset.go === href));
+}
+const go = (href, push = true) => show(dispatch("GET", href), push);
+window.go = go; window.dispatch = dispatch; window.show = show;
+
+/* ===================== Hodisalar ===================== */
+const readUrl = f => new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(f); });
+
+document.getElementById("page").addEventListener("click", e => {
+  const el = e.target.closest("[data-go]");
+  if (el) { e.preventDefault(); go(el.dataset.go); }
+});
+document.getElementById("page").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.target, fd = new FormData(f);
+  if (f.dataset.get) {
+    const qs = new URLSearchParams([...fd].filter(([, v]) => v !== ""));
+    return go(f.dataset.get + (qs.toString() ? "?" + qs : ""));
+  }
+  const body = Object.fromEntries(fd);
+  // rasm faylini o'qib olamiz (serverda bu Files.copy bo'ladi)
+  if (body.file instanceof File && body.file.size > 0 && body.file.type.startsWith("image/")) body.fileUrl = await readUrl(body.file);
+  show(dispatch("POST", f.dataset.post, body));
+});
+document.getElementById("urlForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = document.getElementById("url").value.trim();
+  try {
+    go(v.startsWith("http") ? new URL(v).pathname + new URL(v).search : (v.startsWith("/") ? v : "/" + v));
+  } catch { go("/" + v); }
+});
+document.getElementById("backBtn").addEventListener("click", () => {
+  if (history.length > 1) { history.pop(); go(history.at(-1), false); }
+});
+
+/* ===================== Chap menyu: tekshirish uchun URL'lar ===================== */
+const MENU = [
+  ["Umumiy", "ustoz", ["/home", "/home?lang=en", "/home?lang=uz"]],
+  ["Talabalar", "1-o'quvchi", ["/students", "/students?active=true", "/students?active=false", "/students/2", "/students/add", "/students/image/5b1e2c3d-0a11-4f2a-9b3c-111111111111.jpg", "/students/100"]],
+  ["O'qituvchilar", "2-o'quvchi", ["/teachers", "/teachers/1", "/teachers/add", "/teachers/cv/c7a1d2e3-cv00-4b5c-8d9e-aaaaaaaaaaaa.pdf", "/teachers/100"]],
+  ["Kurslar", "3-o'quvchi", ["/courses", "/courses?search=java", "/courses?maxPrice=1000000", "/courses?search=go", "/courses/1", "/courses/add", "/courses/100"]],
+  ["Guruhlar", "4-o'quvchi", ["/groups", "/groups/1", "/groups/1/join", "/groups/2/join", "/groups/add", "/groups/100"]],
+  ["To'lovlar", "5-o'quvchi", ["/payments", "/payments?type=CARD", "/payments/1", "/payments/add", "/payments/100"]]
+];
+const side = document.getElementById("side");
+side.innerHTML = MENU.map(([title, owner, urls]) =>
+  `<h2>${title} <span class="owner">· ${owner}</span></h2>` +
+  urls.map(u => `<button class="link" data-go="${u}" title="${u}">${u.length > 34 ? u.slice(0, 33) + "…" : u}</button>`).join("")
+).join("") + `<h2>Sinab ko'ring</h2><p style="font-size:12.5px;color:var(--quiet);margin:4px 8px">Istalgan bo'limga rasm bilan yangi element qo'shing. To'lovlarda summa = -5 kiriting. G65 guruhiga qo'shiling. O'qituvchiga rezyume sifatida .jpg tanlang.</p>`;
+side.addEventListener("click", e => {
+  const b = e.target.closest("button[data-go]");
+  if (b) go(b.dataset.go);
+});
+
+go("/home");
+}
+</script>
+</body>
+</html>
