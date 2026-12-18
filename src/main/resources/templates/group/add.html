@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+>
+<head>
+    <meta charset="UTF-8">
+    <title>Group add page</title>
+</head>
+<body>
+
+<form th:action="@{/groups/add}" method="post" enctype="multipart/form-data">
+    <p>
+        <label class="name">Nomi</label>
+        <input type="text" name="name" class="name">
+    </p>
+
+    <p>
+        <label class="kurs">Kurs</label>
+        <input type="text" name="kurs" class="kurs">
+    </p>
+
+    <p>
+        <label class="orinlar">O'rinlar</label>
+        <input type="number" name="O'rinlar" class="orinlar">
+    </p>
+
+    <p>
+        <label class="talabasoni">Talabalar</label>
+        <input type="number" name="talabaSoni" class="talabasoni">
+    </p>
+
+    <p>
+        <label class="photo">Rasm</label>
+        <input type="file" name="photo" class="photo">
+    </p>
+
+    <button type="submit">Saqlash</button>
+
+</form>
+
+<a th:href="@{/groups}"></a>
+
+</body>
+</html>

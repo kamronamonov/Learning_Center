@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+>
+<head>
+    <meta charset="UTF-8">
+    <title>Group not found page</title>
+</head>
+<body>
+<h1 th:text="#{group.notFound}"></h1>
+<p th:text="${message}"></p>
+<p th:text="${path}"></p>
+<a th:href="@{/groups}" ></a>
+</body>
+</html>

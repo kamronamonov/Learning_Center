@@ -9,5 +9,36 @@
 
 <h1 th:text="#{group.title}">Groups</h1>
 
+<h1>Group Page</h1>
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th th:text="#{group.image}"></th>
+        <th th:text="#{group.name}"></th>
+        <th th:text="#{group.course}"></th>
+        <th th:text="#{group.count}"></th>
+        <th th:text="#{group.free}"></th>
+        <th></th>
+    </tr>
+    <tr th:each="group : ${groups}" th:object="${group}">
+        <td th:text="*{id}"></td>
+        <td><img th:if="*{image}" th:src="@{/groups/image/{n}(n=*{image})}" width="50"></td>
+        <td><a th:href="@{/groups/{id}(id=*{id})}" th:text="*{name}"></a></td>
+        <td th:text="*{courseName}"></td>
+        <td th:text="*{studentCount} + ' / ' + *{capacity}"></td>
+        <td>
+            <span th:if="*{studentCount >= capacity}" style="color:#b10a0a" th:text="#{group.capacity}"></span>
+            <span th:if="*{studentCount < capacity}" th:text="*{capacity - studentCount}"></span>
+        </td>
+        <td>
+            <a th:href="@{/groups/{id}/join(id=*{id})}" th:text="#{group.join}"></a>
+            <a th:href="@{/groups/delete/{id}(id=*{id})}" th:text="#{group.delete}"></a>
+        </td>
+    </tr>
+</table>
+
+
+
+
 </body>
 </html>

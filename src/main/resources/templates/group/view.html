@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+>
+<head>
+    <meta charset="UTF-8">
+    <title>view page</title>
+</head>
+
+<body th:object="${group}">
+
+<h1 th:text="*{name}"></h1>
+
+<img th:if="*{image}" th:src="@{/groups/image/{n}(n=*{image})}" width="200">
+
+<p><span th:text="#{group.course}"></span>: <span th:text="*{courseName}"></span></p>
+<p><span th:text="#{group.count}"></span>: <span th:text="*{studentCount} + ' / ' + *{capacity}"></span></p>
+
+<a th:href="@{/groups/{id}/join(id=*{id})}" th:text="#{group.join}"></a>
+<br>
+<a th:href="@{/groups}" th:text="#{app.back}"></a>
+
+</body>
+
+</html>
