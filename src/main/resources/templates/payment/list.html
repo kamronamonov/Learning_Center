@@ -2,12 +2,50 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title th:text="#{payment.title}">Payments</title>
+    <title th:text="#{payment.list.title}">Payment List</title>
 </head>
 <body>
-<a th:href="@{/home}" th:text="#{app.home}">Home</a>
+<a th:href="@{''(lang='uz')}">UZ</a>
+<a th:href="@{''(lang='en')}">EN</a>
+<br>
+<a th:href="@{/payments/add}">
+    <button type="button" th:text="#{payment.add.button}">Add new Payment</button>
+</a>
+<br>
+<table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+    <tr>
+        <th th:text="#{payment.list.id}">#</th>
+        <th th:text="#{payment.list.student}">Student</th>
+        <th th:text="#{payment.list.amount}">Amount</th>
+        <th th:text="#{payment.list.type}">Type</th>
+        <th th:text="#{payment.list.date}">Date</th>
+        <th th:text="#{payment.list.receipt}">Receipt</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="payment: ${payments}">
+        <td th:text="${payment.id}"></td>
+        <td th:text="${payment.studentName}"></td>
+        <td th:text="${payment.amount}"></td>
+        <td th:text="${payment.type}"></td>
+        <td th:text="${#temporals.format(payment.date, 'dd.MM.yyyy')}" ></td>
 
-<h1 th:text="#{payment.title}">Payments</h1>
+        <td>
+            <a th:href="@{/payments/files/{name}(name=${payment.reseipt})}">
+
+                <img th:src="@{/payments/files/{name}(name=${payment.reseipt})}"
+                     th:alt="${payment.studentName}"
+                     width="60"
+                     height="60">
+
+            </a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<h3><span th:text="#{payment.list.total}">Total Amount</span>: <span th:text="${getTotal}"> 0 </span></h3>
 
 </body>
 </html>
