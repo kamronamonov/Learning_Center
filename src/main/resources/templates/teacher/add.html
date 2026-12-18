@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="uz" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Yangi o'qituvchi</title></head>
+<body>
+<p><a th:href="@{/}">Bosh sahifa</a></p>
+<h1>Yangi o'qituvchi</h1>
+<p th:if="${error}" th:text="${error}" style="color: red"></p>
+<form th:action="@{/teachers/add}" method="post" enctype="multipart/form-data">
+    <table>
+        <tr><td><label for="fullName">F.I.Sh</label></td>
+            <td><input id="fullName" type="text" name="fullName" required></td></tr>
+        <tr><td><label for="subject">Fan</label></td>
+            <td><input id="subject" type="text" name="subject" required></td></tr>
+        <tr><td><label for="experience">Tajriba (yil)</label></td>
+            <td><input id="experience" type="number" min="0" name="experience" required></td></tr>
+        <tr><td><label for="file">Rasm</label></td>
+            <td><input id="file" type="file" name="file" accept="image/*"></td></tr>
+        <tr><td><label for="cvFile">Rezyume (PDF)</label></td>
+            <td><input id="cvFile" type="file" name="cvFile" accept=".pdf"></td></tr>
+        <tr><td></td><td><button type="submit" style="width:100%">Saqlash</button></td></tr>
+    </table>
+</form>
+<p><a th:href="@{/teachers}">Orqaga</a></p>
+</body>
+</html>

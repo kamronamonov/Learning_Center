@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="uz" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title th:text="${teacher.fullName}">O'qituvchi</title></head>
+<body th:object="${teacher}">
+<p><a th:href="@{/}">Bosh sahifa</a></p>
+<h1 th:text="*{fullName}"></h1>
+
+<img th:if="*{photo}" th:src="@{/teachers/photo/{name}(name=*{photo})}"
+     width="250" alt="rasm">
+
+<ul>
+    <li>ID: <span th:text="*{id}"></span></li>
+    <li>Fan: <span th:text="*{subject}"></span></li>
+    <li>Tajriba (yil): <span th:text="*{experience}"></span></li>
+</ul>
+
+<p th:if="*{cv}">
+    <a th:href="@{/teachers/cv/{name}(name=*{cv})}">Rezumeni yuklab olish</a>
+</p>
+<p><a th:href="@{/teachers}">Orqaga</a></p>
+</body>
+</html>
