@@ -29,11 +29,11 @@ public class DispatcherInitialization
     protected void customizeRegistration(ServletRegistration.Dynamic registration) {
         registration.setMultipartConfig(new MultipartConfigElement(""));
     }
+
     @Override
     protected WebApplicationContext createRootApplicationContext() {
         XmlWebApplicationContext rootContext = new XmlWebApplicationContext();
         rootContext.setConfigLocation("classpath:ioc-settings.xml");
         return rootContext;
     }
-
 }

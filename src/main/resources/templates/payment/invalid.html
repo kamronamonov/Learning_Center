@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{payment.invalid.title}">Invalid Payment Page</title>
+</head>
+<body>
+<a th:href="@{''(lang='uz')}">UZ</a>
+<a th:href="@{''(lang='en')}">EN</a>
+
+<h1 th:text="#{payment.invalid.heading}">Payment must not be less than 0</h1>
+<p th:text="${exception}"></p>
+<p th:text="${url}"></p>
+<a href="/payments" th:text="#{payment.invalid.back}">Back</a>
+</body>
+</html>

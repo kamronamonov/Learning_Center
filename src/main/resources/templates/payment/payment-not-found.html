@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{payment.not_found.title}">Payment Error</title>
+</head>
+<body>
+<a th:href="@{''(lang='uz')}">UZ</a>
+<a th:href="@{''(lang='en')}">EN</a>
+<h1 th:text="#{payment.not_found.heading}">Payment not found</h1>
+<p th:text="${url}"></p>
+<p th:text="${exception}"></p>
+<a href="/payments" th:text="#{payment.not_found.back}">Back</a>
+</body>
+</html>
