@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uz" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{payment.view.title}">Payments</title>
+</head>
+<body>
+<a th:href="@{''(lang='uz')}">UZ</a>
+<a th:href="@{''(lang='en')}">EN</a>
+
+<div style="margin-bottom: 12px;">
+    <a th:href="@{/payments}">
+        <button type="button" th:text="#{payment.view.all}">All</button>
+    </a>
+    <a th:href="@{/payments/view/{type}(type='CARD')}">
+        <button type="button" th:text="#{payment.view.card}">CARD</button>
+    </a>
+    <a th:href="@{/payments/view/{type}(type='CASH')}">
+        <button type="button" th:text="#{payment.view.cash}">CASH</button>
+    </a>
+    <a th:href="@{/payments/add}">
+        <button type="button" th:text="#{payment.add.button}">Add new Payment</button>
+    </a>
+</div>
+
+<table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+    <tr>
+        <th th:text="#{payment.list.id}">#</th>
+        <th th:text="#{payment.list.student}">Student</th>
+        <th th:text="#{payment.list.amount}">Amount</th>
+        <th th:text="#{payment.list.type}">Type</th>
+        <th th:text="#{payment.list.date}">Date</th>
+        <th th:text="#{payment.view.reseipt}">Reseipt</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="payment : ${payments}">
+        <td th:text="${payment.id}"></td>
+        <td th:text="${payment.studentName}"></td>
+        <td th:text="${payment.amount}"></td>
+        <td th:text="${payment.type}"></td>
+        <td th:text="${payment.date}"></td>
+        <td>
+            <a th:href="@{/payments/files/{name}(name=${payment.reseipt})}">
+
+                <img th:src="@{/payments/files/{name}(name=${payment.reseipt})}"
+                     th:alt="${payment.studentName}"
+                     width="60"
+                     height="60">
+
+            </a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<h3>
+    <span th:text="#{payment.view.total}">Total Amount</span>:<span th:text="${getTotal}">0</span>
+</h3>
+
+</body>
+</html>

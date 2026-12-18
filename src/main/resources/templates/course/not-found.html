@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{course.notFound.title}">Topilmadi</title>
+</head>
+<body>
+<h1 th:text="#{course.notFound.title}">Kurs topilmadi</h1>
+<p th:text="${errorMessage}">Bunday kurs mavjud emas</p>
+<a th:href="@{/courses}" th:text="#{course.back}">Ro'yxatga qaytish</a>
+</body>
+</html>

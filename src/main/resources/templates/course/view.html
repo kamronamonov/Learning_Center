@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${course.name}">Kurs</title>
+</head>
+<body>
+<h1 th:text="${course.name}">Java Backend</h1>
+<img th:src="@{/uploads/course/{img}(img=${course.image})}" width="250" alt="course">
+
+<p><b th:text="#{course.field.level}">Daraja</b>:
+    <span th:switch="${course.level}">
+            <span th:case="'BEGINNER'" th:text="#{course.level.beginner}">Boshlang'ich</span>
+            <span th:case="'INTERMEDIATE'" th:text="#{course.level.intermediate}">O'rta</span>
+            <span th:case="'ADVANCED'" th:text="#{course.level.advanced}">Yuqori</span>
+        </span>
+</p>
+<p><b th:text="#{course.field.price}">Narx</b>:
+    <span th:text="${#numbers.formatDecimal(course.price, 0, 'WHITESPACE', 0, 'POINT')}">1 200 000</span>
+</p>
+<p><b th:text="#{course.field.duration}">Davomiyligi</b>:
+    <span th:text="${course.durationMonths}">8</span> <span th:text="#{course.months}">oy</span>
+</p>
+
+<a th:href="@{/courses}" th:text="#{course.back}">Ro'yxatga qaytish</a>
+</body>
+</html>

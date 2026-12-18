@@ -1,13 +1,18 @@
+# Local secrets & DB config
+**/ioc-settings.xml
+!**/ioc-settings.example.xml
+
+# IDE & build artifacts
 .idea/
 *.iml
+*.ipr
+*.iws
 .vscode/
-
 target/
 out/
-
 uploads/
+
 ### Maven template
-target/
 pom.xml.tag
 pom.xml.releaseBackup
 pom.xml.versionsBackup
@@ -20,25 +25,16 @@ buildNumber.properties
 .mvn/wrapper/maven-wrapper.jar
 
 # Eclipse m2e generated files
-# Eclipse Core
 .project
-# JDT-specific (Eclipse Java Development Tools)
 .classpath
 
 ### Java template
-# Compiled class file
 *.class
-
-# Log file
 *.log
-
-# BlueJ files
 *.ctxt
-
-# Mobile Tools for Java (J2ME)
 .mtj.tmp/
 
-# Package Files #
+# Package Files
 *.jar
 *.war
 *.nar
@@ -47,28 +43,18 @@ buildNumber.properties
 *.tar.gz
 *.rar
 
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+# Virtual machine crash logs
 hs_err_pid*
 replay_pid*
 
 ### JetBrains template
-# Covers JetBrains IDEs: IntelliJ, RubyMine, PhpStorm, AppCode, PyCharm, CLion, Android Studio, WebStorm and Rider
-# Reference: https://intellij-support.jetbrains.com/hc/en-us/articles/206544839
-
-# User-specific stuff
 .idea/**/workspace.xml
 .idea/**/tasks.xml
 .idea/**/usage.statistics.xml
 .idea/**/dictionaries
 .idea/**/shelf
-
-# AWS User-specific
 .idea/**/aws.xml
-
-# Generated files
 .idea/**/contentModel.xml
-
-# Sensitive or high-churn files
 .idea/**/dataSources/
 .idea/**/dataSources.ids
 .idea/**/dataSources.local.xml
@@ -76,57 +62,24 @@ replay_pid*
 .idea/**/dynamic.xml
 .idea/**/uiDesigner.xml
 .idea/**/dbnavigator.xml
-
-# Gradle
 .idea/**/gradle.xml
 .idea/**/libraries
-
-# Gradle and Maven with auto-import
-# When using Gradle or Maven with auto-import, you should exclude module files,
-# since they will be recreated, and may cause churn.  Uncomment if using
-# auto-import.
-# .idea/artifacts
-# .idea/compiler.xml
-# .idea/jarRepositories.xml
-# .idea/modules.xml
-# .idea/*.iml
-# .idea/modules
-# *.iml
-# *.ipr
-
-# CMake
-cmake-build-*/
-
-# Mongo Explorer plugin
 .idea/**/mongoSettings.xml
-
-# File-based project format
-*.iws
-
-# IntelliJ
-out/
-
-# mpeltonen/sbt-idea plugin
 .idea_modules/
-
-# JIRA plugin
 atlassian-ide-plugin.xml
-
-# Cursive Clojure plugin
 .idea/replstate.xml
-
-# SonarLint plugin
 .idea/sonarlint/
-
-# Crashlytics plugin (for Android Studio and IntelliJ)
 com_crashlytics_export_strings.xml
 crashlytics.properties
 crashlytics-build.properties
 fabric.properties
-
-# Editor-based Rest Client
 .idea/httpRequests
-
-# Android studio 3.1+ serialized cache file
 .idea/caches/build_file_checksums.ser
-
+cmake-build-*/
+/files/0d4e1608-d5c7-4ad1-a909-ce18487a1971.svg
+/files/4ea64eca-ffc6-48a9-b98f-ed6fd7a95fa5.png
+/files/85a17460-bf68-4656-86ca-07185feeabd7.svg
+/files/a626c6cd-ea5c-4162-9f4f-10bbc1dc9f2a.svg
+/files/caf46b64-0fdb-4a28-9b28-759eeefb767a.svg
+/files/cc026f90-3c23-46a9-950e-191e210eb08e.svg
+/files/dc4b6cce-3a39-483d-b14d-1530fc082e22.svg
