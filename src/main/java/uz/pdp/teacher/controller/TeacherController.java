@@ -65,7 +65,7 @@ public class TeacherController {
         try {
             cv = storage.saveCv(cvFile);
         } catch (InvalidFileException e) {
-            storage.delete(photo);   // rasm saqlanib, CV xato bo'lsa, rasm yetim qolmasin
+            storage.delete(photo);
             throw e;
         }
 
