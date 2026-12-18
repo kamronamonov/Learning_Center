@@ -1,13 +1,59 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title th:text="#{course.title}">Courses</title>
+    <title th:text="#{course.list.title}">Kurslar</title>
 </head>
 <body>
-<a th:href="@{/home}" th:text="#{app.home}">Home</a>
 
-<h1 th:text="#{course.title}">Courses</h1>
+<div>
+    <a th:href="@{/courses(lang='uz', search=${search}, maxPrice=${maxPrice})}">UZ</a> |
+    <a th:href="@{/courses(lang='en', search=${search}, maxPrice=${maxPrice})}">EN</a>
+</div>
 
+<h1 th:text="#{course.list.heading}">Kurslar ro'yxati</h1>
+<a th:href="@{/courses/add}" th:text="#{course.add.button}">+ Yangi kurs</a>
+
+<form method="get" th:action="@{/courses}">
+    <input type="text" name="search" th:value="${search}" th:placeholder="#{course.search.placeholder}">
+    <input type="number" name="maxPrice" th:value="${maxPrice}" th:placeholder="#{course.maxPrice.placeholder}">
+    <button type="submit" th:text="#{course.filter.submit}">Qidirish</button>
+</form>
+
+<p th:if="${#lists.isEmpty(courses)}" th:text="#{course.empty}">Kurs topilmadi</p>
+
+<table border="1" th:unless="${#lists.isEmpty(courses)}">
+    <thead>
+    <tr>
+        <th th:text="#{course.field.image}">Rasm</th>
+        <th th:text="#{course.field.id}">ID</th>
+        <th th:text="#{course.field.name}">Nomi</th>
+        <th th:text="#{course.field.level}">Daraja</th>
+        <th th:text="#{course.field.price}">Narx</th>
+        <th th:text="#{course.field.duration}">Davomiyligi</th>
+        <th th:text="#{course.actions}">Amal</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="course : ${courses}">
+        <td>
+            <img th:src="@{/uploads/course/{img}(img=${course.image})}" width="80" alt="course">
+        </td>
+        <td th:text="${course.id}">1</td>
+        <td th:text="${course.name}">Java Backend</td>
+
+        <td th:switch="${course.level}">
+            <span th:case="'BEGINNER'" th:text="#{course.level.beginner}">Boshlang'ich</span>
+            <span th:case="'INTERMEDIATE'" th:text="#{course.level.intermediate}">O'rta</span>
+            <span th:case="'ADVANCED'" th:text="#{course.level.advanced}">Yuqori</span>
+        </td>
+
+                            <td th:text="${#numbers.formatDecimal(course.price, 0, 'WHITESPACE', 0, 'POINT')}">1 200 000</td>
+
+        <td><span th:text="${course.durationMonths}">8</span> <span th:text="#{course.months}">oy</span></td>
+        <td><a th:href="@{/courses/{id}(id=${course.id})}" th:text="#{course.view}">Ko'rish</a></td>
+    </tr>
+    </tbody>
+</table>
 </body>
 </html>

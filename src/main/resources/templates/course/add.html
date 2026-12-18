@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{course.add.title}">Yangi kurs</title>
+</head>
+<body>
+<h1 th:text="#{course.add.title}">Yangi kurs qo'shish</h1>
+
+<form th:action="@{/courses/add}" th:object="${course}" method="post" enctype="multipart/form-data">
+    <div>
+        <label th:text="#{course.field.name}">Nomi:</label>
+        <input type="text" th:field="*{name}" required>
+    </div>
+    <div>
+        <label th:text="#{course.field.level}">Daraja:</label>
+        <select th:field="*{level}">
+            <option value="BEGINNER" th:text="#{course.level.beginner}">Boshlang'ich</option>
+            <option value="INTERMEDIATE" th:text="#{course.level.intermediate}">O'rta</option>
+            <option value="ADVANCED" th:text="#{course.level.advanced}">Yuqori</option>
+        </select>
+    </div>
+    <div>
+        <label th:text="#{course.field.price}">Narx:</label>
+        <input type="number" step="any" th:field="*{price}" required>
+    </div>
+    <div>
+        <label th:text="#{course.field.duration}">Davomiyligi (oy):</label>
+        <input type="number" th:field="*{durationMonths}" required>
+    </div>
+    <div>
+        <label th:text="#{course.field.image}">Rasm:</label>
+        <input type="file" name="imageFile" accept="image/*" required>
+    </div>
+    <button type="submit" th:text="#{course.save}">Saqlash</button>
+</form>
+
+<a th:href="@{/courses}" th:text="#{course.back}">Orqaga</a>
+</body>
+</html>
