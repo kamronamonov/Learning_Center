@@ -9,12 +9,8 @@
           p:driverClassName="org.postgresql.Driver"
           p:url="jdbc:postgresql://localhost:5432/learning_center"
           p:username="postgres"
-          p:password="kamron1234"
+          p:password=""
     />
-    <bean id="jdbcTemplate" class="org.springframework.jdbc.core.JdbcTemplate"
-          p:dataSource-ref="dataSource"
-    />
-    <bean id="teacherService" class="uz.pdp.teacher.service.TeacherService"
-          c:jdbcTemplate-ref="jdbcTemplate"
-    />
+
+
 </beans>

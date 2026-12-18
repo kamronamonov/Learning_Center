@@ -36,4 +36,5 @@ public class DispatcherInitialization
         rootContext.setConfigLocation("classpath:ioc-settings.xml");
         return rootContext;
     }
+
 }
