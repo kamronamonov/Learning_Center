@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{payment.add.title}">Add Payment Page</title>
+</head>
+<body>
+<a th:href="@{''(lang='uz')}">UZ</a>
+<a th:href="@{''(lang='en')}">EN</a>
+
+<form class="upload-form" method="post" enctype="multipart/form-data">
+    <h3 th:text="#{payment.add.heading}">New Payment</h3>
+
+    <div class="form-group">
+        <label for="studentName" th:text="#{payment.add.name}">Name</label>
+        <input id="studentName" type="text" name="studentName" th:placeholder="#{payment.add.name.placeholder}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="amount" th:text="#{payment.add.amount}">Amount(so'm)</label>
+        <input id="amount" type="number" name="amount" th:placeholder="#{payment.add.amount.placeholder}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="type" th:text="#{payment.add.type}">Payment Type</label>
+        <select id="type" name="type">
+            <option value="CASH" th:text="#{payment.add.type.cash}">Cash</option>
+            <option value="CARD" th:text="#{payment.add.type.card}">Card</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="date" th:text="#{payment.add.date}">Date</label>
+        <input id="date" type="date" name="date" required>
+    </div>
+
+    <div class="form-group">
+        <label for="multipartFile" th:text="#{payment.add.receipt}">Receipt</label>
+        <input id="multipartFile" type="file" name="multipartFile" multiple required>
+    </div>
+
+    <button type="submit" class="submit-btn" th:text="#{payment.add.submit}">Upload</button>
+</form>
+
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uz" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{payment.detail.title}">Payment history</title>
+</head>
+<body>
+<a th:href="@{''(lang='uz')}">UZ</a>
+<a th:href="@{''(lang='en')}">EN</a>
+
+<a th:href="@{/payments}">
+    <button type="button" th:text="#{payment.detail.back}">Back to List</button>
+</a>
+
+<div>
+    <h2><span th:text="#{payment.detail.heading}">Payment #</span><span th:text="${payment.id}"></span></h2>
+
+    <table border="1" cellpadding="8" cellspacing="0">
+        <tr>
+            <th th:text="#{payment.detail.student}">Student</th>
+            <td th:text="${payment.studentName}"></td>
+        </tr>
+        <tr>
+            <th th:text="#{payment.detail.amount}">Amount</th>
+            <td th:text="${payment.amount}"></td>
+        </tr>
+        <tr>
+            <th th:text="#{payment.detail.type}">Type</th>
+            <td th:text="${payment.type}"></td>
+        </tr>
+        <tr>
+            <th th:text="#{payment.detail.date}">Date</th>
+            <td th:text="${payment.date}"></td>
+        </tr>
+        <tr>
+            <th th:text="#{payment.detail.receipt}">Receipt</th>
+            <td>
+                <a th:href="@{/payments/files/{name}(name=${payment.reseipt})}">
+
+                    <img th:src="@{/payments/files/{name}(name=${payment.reseipt})}"
+                         th:alt="${payment.studentName}"
+                         width="150">
+
+                </a>
+            </td>
+        </tr>
+    </table>
+</div>
+</body>
+</html>
